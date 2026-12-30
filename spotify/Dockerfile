@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/hassio-addons/base:22.0.0
+ARG BUILD_FROM=ghcr.io/hassio-addons/base:22.0.1
 # hadolint ignore=DL3006
 FROM ${BUILD_FROM}
 
@@ -15,16 +15,16 @@ RUN \
     \
     && apk add --no-cache --virtual .build-dependencies \
         build-base=0.5-r4 \
-        cargo=1.96.1-r0 \
-        git=2.54.1-r0 \
-        protobuf-dev=31.1-r1 \
-        pulseaudio-dev=17.0-r7 \
-        cmake=4.2.3-r0 \
+        cargo=1.100.1-r0 \
+        git=2.56.1-r0 \
+        protobuf-dev=31.1-r4 \
+        pulseaudio-dev=17.0-r10 \
+        cmake=4.3.4-r0 \
         clang20-libclang=20.1.8-r3 \
         openssl-dev=3.5.10-r0 \
     \
     && apk add --no-cache \
-        pulseaudio=17.0-r7 \
+        pulseaudio=17.0-r10 \
     \
     && cargo install --force --locked bindgen-cli \
     && export PATH="$HOME/.cargo/bin:$PATH" \
